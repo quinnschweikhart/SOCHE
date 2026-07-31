@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOCHE AI Navigator 2026: AI Resource Guide, Governance &amp; Learning Platform</title>
+  <meta name="description" content="An interactive 2D office simulation and gamified learning platform grounded in the SOCHE AI Resource Guide 2026. Control your customized avatar, answer computer alerts, earn promotions, and upgrade your office.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 1: HEADER BAR & PLAYER STATS                                       -->
+  <!-- ========================================================================= -->
+  <header class="header-bar">
+    <div class="brand-container" id="brand-header-link" title="SOCHE AI Navigator 2026">
+      <div class="brand-logo-badge">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="url(#brand-star-grad)" stroke="#4F46E5" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="12" cy="12" r="3" fill="#FFFFFF"/>
+          <defs>
+            <linearGradient id="brand-star-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#2563EB"/>
+              <stop offset="0.5" stop-color="#4F46E5"/>
+              <stop offset="1" stop-color="#7C3AED"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="brand-text-block">
+        <div class="brand-title-row">
+          <span class="brand-title">SOCHE AI Navigator</span>
+          <span class="brand-version-badge">2026</span>
+        </div>
+        <div class="brand-subtitle">AI Resource Guide, Governance &amp; Learning Platform</div>
+      </div>
+    </div>
+
+    <div class="player-stats-bar" style="display: none;">
+
+      <div class="stat-box job-badge">
+        <span class="stat-label">Title</span>
+        <span class="stat-value" id="player-job-title">Intern</span>
+      </div>
+
+      <div class="stat-box">
+        <span class="stat-label">XP</span>
+        <span class="stat-value" id="player-xp">0</span>
+      </div>
+
+      <div class="stat-box">
+        <span class="stat-label">Level</span>
+        <span class="stat-value" id="player-level">1 / 5</span>
+      </div>
+
+      <div class="stat-box">
+        <span class="stat-label">Health</span>
+        <div class="health-meter" id="health-meter"></div>
+      </div>
+
+      <button class="btn-return-home" id="btn-return-home" style="display: none;" title="Save game progress and return to Career Quest menu" aria-label="Save & Exit to Title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span class="btn-label">Save &amp; Exit to Title</span>
+        <span class="btn-label-short">Save &amp; Exit</span>
+      </button>
+
+      <button class="btn-cheat-sheet-trigger" id="btn-cheat-sheet-trigger" title="Open Student Cheat Sheet & AI Prompt Guide" aria-label="Cheat Sheet & AI Prompt">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        <span class="btn-label">Cheat Sheet &amp; AI Prompt</span>
+        <span class="btn-label-short">Cheat Sheet</span>
+      </button>
+
+      <a href="soche_ai_cheat_sheet.html" target="_blank" rel="noopener noreferrer" class="btn-printable-trigger" id="btn-printable-trigger" title="Open printable 8.5x11 inch student cheat sheet" aria-label="Printable Cheat Sheet">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        <span class="btn-label">Printable Cheat Sheet</span>
+        <span class="btn-label-short">Print Sheet</span>
+      </a>
+
+      <button class="btn-game-intro-trigger" id="btn-game-intro-trigger" title="View How to Play & Game Info" aria-label="How to Play & Info">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <span class="btn-label">How to Play &amp; Info</span>
+        <span class="btn-label-short">How to Play</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN APPLICATION CONTAINERS & SCREENS                                      -->
+  <!-- ========================================================================= -->
+  <main class="main-container">
+
+    <!-- ======================================================================= -->
+    <!-- SECTION 2: CHEAT SHEET & RESOURCE HUB (DEFAULT SCREEN 0)               -->
+    <!-- ======================================================================= -->
+    <section class="screen active" id="screen-cheat-sheet">
+      <div class="cheat-screen-container">
+        
+        <!-- Main Content Area: Cheat Sheet & AI Prompt Tabs -->
+        <div class="cheat-screen-main">
+          
+          <!-- Top Header Banner -->
+          <div class="cheat-screen-header">
+            <div class="cheat-header-brand">
+              <span class="cheat-header-badge">SOCHE REPORT 2026</span>
+              <div>
+                <h1 class="cheat-main-title">SOCHE AI Student Cheat Sheet & Resource Guide</h1>
+                <div class="cheat-sub-title">Official AI Literacy & Governance Framework for Students, Interns & Supervisors</div>
+              </div>
+            </div>
+            <div class="cheat-header-game-nav" id="cheat-header-game-nav" style="display: none;">
+              <button class="btn-resume-active-game" id="btn-resume-active-game" title="Return to active office simulation session">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span>Return to Active Game ➔</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Golden Rule Banner -->
+          <div class="cheat-golden-bar">
+            <span class="golden-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            </span>
+            <div>
+              <strong>Welcome to the SOCHE AI 2026 Resource Hub!</strong> <strong>Golden Rule:</strong> AI is your co-pilot, not your autopilot. AI helps you brainstorm, structure, and refine your work. You remain 100% accountable for final facts, original thought, and professional ethics.
+            </div>
+          </div>
+
+          <!-- Screen Content Body -->
+          <div class="cheat-screen-body">
+
+            <!-- TAB 1: READ REPORT & CHEAT SHEET -->
+            <div class="cheat-tab-content active" id="tab-cheat-sheet">
+              <div class="cheat-sheet-actions">
+                <div class="cheat-sec-tag">SOCHE 2026 Executive Report & Reference Guide</div>
+                <div class="cheat-action-btns">
+                  <button class="btn-open-full-report" id="btn-open-full-report" title="Read full reference document PDF">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                    <span>Read Executive PDF</span>
+                  </button>
+                  <a href="soche_ai_cheat_sheet.html" target="_blank" rel="noopener noreferrer" class="btn-open-full-html" id="btn-open-full-html" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;" title="Open printable 8.5x11 inch student cheat sheet">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    <span>Open Printable Cheat Sheet</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- 3 Non Negotiables Grid -->
+              <div class="cheat-grid-3">
+                <div class="cheat-mini-card danger">
+                  <div class="mini-card-title">1. Verify Facts</div>
+                  <p>AI sounds confident even when wrong. Always double-check facts, dates, stats, and sources against original materials.</p>
+                </div>
+                <div class="cheat-mini-card warning">
+                  <div class="mini-card-title">2. Protect Privacy</div>
+                  <p>Never upload confidential data: student IDs, grades, SSNs, personal details, or internal company documents.</p>
+                </div>
+                <div class="cheat-mini-card success">
+                  <div class="mini-card-title">3. Own Your Output</div>
+                  <p>Use AI to generate outlines or clarify concepts. Never copy-paste raw AI text as your own final submitted work.</p>
+                </div>
+              </div>
+
+              <!-- Fast Tool Matrix -->
+              <div class="cheat-card-box">
+                <div class="cheat-box-title">Fast Tool Finder Matrix</div>
+                <table class="cheat-data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 22%;">Tool</th>
+                      <th style="width: 48%;">Best Used For</th>
+                      <th style="width: 30%;">Watch Out For</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>ChatGPT</strong></td>
+                      <td>Brainstorming, drafting outlines, summarizing text, quick explanations.</td>
+                      <td>Fact hallucinations; verify specific details.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Claude</strong></td>
+                      <td>Analyzing long PDFs, summarizing research reports, policy synthesis.</td>
+                      <td>Needs concise prompting to avoid long outputs.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Perplexity AI</strong></td>
+                      <td>Real-time web research with live source links and citations.</td>
+                      <td>Click source links directly to verify quality.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>MS Copilot / Gemini</strong></td>
+                      <td>Working directly inside Word, Docs, Excel, and Google Workspace.</td>
+                      <td>Check institutional account access settings.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Canva AI</strong></td>
+                      <td>Generating visual presentation templates, flyers, graphic layouts.</td>
+                      <td>Avoid over-relying on generic default designs.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Universal Prompt Formula -->
+              <div class="cheat-card-box">
+                <div class="cheat-box-title">The Universal Prompt Blueprint</div>
+                <div class="cheat-formula-banner">
+                  <span class="formula-chip">Role</span> +
+                  <span class="formula-chip">Context</span> +
+                  <span class="formula-chip">Task</span> +
+                  <span class="formula-chip">Constraint</span>
+                </div>
+                <div class="prompt-compare-grid">
+                  <div class="prompt-comp-box weak">
+                    <span class="comp-label">Weak Prompt</span>
+                    <code>"Write my resume bullet points."</code>
+                  </div>
+                  <div class="prompt-comp-box power">
+                    <span class="comp-label">Power Prompt</span>
+                    <code>"Act as a tech recruiter [Role]. I am applying for a summer internship [Context]. Upgrade this bullet point using action verbs [Task], under 20 words [Constraint]: 'Assisted with data entry.'"</code>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SECTION 4: Plug-and-Play Workflows -->
+              <div class="cheat-card-box">
+                <div class="cheat-box-title">4. Plug-and-Play Workflows</div>
+                <div class="cheat-grid">
+                  <!-- Col 1: Academic & Study Hacks -->
+                  <div class="cheat-workflow-column">
+                    <h4 class="cheat-col-header academic">Academic & Study Hacks</h4>
+                    
+                    <div class="workflow-card">
+                      <span class="workflow-title">Break Down Complex Concepts</span>
+                      <p class="card-text">Turn dense textbook material into digestible mental models.</p>
+                      <div class="prompt-template">
+                        "Explain [topic, e.g. supply and demand] like I'm a high school senior using a real-world sports analogy."
+                      </div>
+                    </div>
+
+                    <div class="workflow-card">
+                      <span class="workflow-title">Interactive Study Quizzer</span>
+                      <p class="card-text">Build custom practice exams before midterms or finals.</p>
+                      <div class="prompt-template">
+                        "Quiz me on [subject]. Ask me 1 multiple-choice question at a time. Wait for my response before giving feedback."
+                      </div>
+                    </div>
+
+                    <div class="workflow-card">
+                      <span class="workflow-title">Essay Structure & Flow Check</span>
+                      <p class="card-text">Improve writing structure without replacing original voice.</p>
+                      <div class="prompt-template">
+                        "Review my essay draft below for logical flow and transitions. Point out weak spots, but do NOT rewrite it for me."
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Col 2: Career & Internship Launchpad -->
+                  <div class="cheat-workflow-column">
+                    <h4 class="cheat-col-header career">Career & Internship Launchpad</h4>
+
+                    <div class="workflow-card workflow-card-alt">
+                      <span class="workflow-title">Resume Bullet Upgrade (Google X-Y-Z)</span>
+                      <p class="card-text">Highlight accomplishments using quantifiable impact.</p>
+                      <div class="prompt-template">
+                        "Rewrite this bullet point following Google's formula: Accomplished [X] as measured by [Y] by doing [Z]: '[Original bullet]'"
+                      </div>
+                    </div>
+
+                    <div class="workflow-card workflow-card-alt">
+                      <span class="workflow-title">Professional Email Etiquette</span>
+                      <p class="card-text">Draft polite outreach to professionals and recruiters.</p>
+                      <div class="prompt-template">
+                        "Draft a concise email asking a speaker I met at a campus event for a 15-min informational interview. Tone: professional & polite."
+                      </div>
+                    </div>
+
+                    <div class="workflow-card workflow-card-alt">
+                      <span class="workflow-title">Data & Feedback Synthesis</span>
+                      <p class="card-text">Summarize qualitative survey data quickly for projects.</p>
+                      <div class="prompt-template">
+                        "Analyze these survey comments. Group key feedback into 3 main themes with short bullet points for each."
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SECTION 5: Voice AI: Hands-Free Shortcuts -->
+              <div class="cheat-card-box voice-box">
+                <div class="cheat-box-title voice-title">5. Voice AI Shortcuts</div>
+                <p class="voice-subtitle">Tap the Microphone Icon in ChatGPT or Gemini for On-the-Go Productivity:</p>
+                <div class="voice-shortcuts-grid">
+                  <div class="voice-card">
+                    <div class="voice-card-header">Mock Interview Practice</div>
+                    <div class="prompt-code">"Pretend you are hiring manager for an internship. Ask me 3 interview questions one by one, listen to my verbal answer, and give feedback on tone and clarity."</div>
+                  </div>
+                  <div class="voice-card">
+                    <div class="voice-card-header">Verbal Thought Unpacking</div>
+                    <div class="prompt-code">"Talk through messy project ideas while walking between classes or commuting, then state: 'Organize everything I just said into a structured 5-point action plan.'"</div>
+                  </div>
+                  <div class="voice-card">
+                    <div class="voice-card-header">Commute Flashcards</div>
+                    <div class="prompt-code">"Act as my study buddy. Ask me key terms from Biology Chapter 4 verbally and correct me if I miss key details."</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SECTION 6: Pre-Submission Verification Checklist -->
+              <div class="cheat-card-box">
+                <div class="cheat-box-title">6. Pre-Submission Verification Checklist</div>
+                <div class="cheat-grid-3">
+                  <div class="cheat-mini-card">
+                    <div class="mini-card-title">Facts Checked?</div>
+                    <p>Verified numbers, dates, and names with reliable primary sources.</p>
+                  </div>
+                  <div class="cheat-mini-card">
+                    <div class="mini-card-title">No Confidential Data?</div>
+                    <p>Ensured no private IDs, personal info, or sensitive docs were pasted into public AI models.</p>
+                  </div>
+                  <div class="cheat-mini-card">
+                    <div class="mini-card-title">Sounds Like You?</div>
+                    <p>Edited tone so it reads as your authentic human voice and original work.</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Panel: Side buttons telling user about AI Prompt and Game -->
+        <aside class="cheat-screen-sidebar">
+          <div class="sidebar-box-header">
+            <div class="side-box-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            </div>
+            <div>
+              <h3 class="side-box-title">Explore Learning Formats</h3>
+              <div class="side-box-subtitle">Other ways to access & practice this info:</div>
+            </div>
+          </div>
+
+          <div class="side-option-card side-option-prompt">
+            <div class="side-card-badge">INTERACTIVE PROMPT</div>
+            <h4>AI Co-Pilot Prompt</h4>
+            <p>Copy our system prompt directly into ChatGPT, Claude, Gemini, or Copilot to assist your daily study and career workflows.</p>
+            <button class="btn-side-action btn-side-prompt" id="btn-side-prompt">
+              <span>Copy AI Prompt</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+
+          <div class="side-option-card side-option-game">
+            <div class="side-card-badge">2D OFFICE GAME</div>
+            <h4>Gamified Office Quest</h4>
+            <p>Experience realistic workplace scenarios. Control your custom avatar, solve computer alerts, and earn promotions in our 2D office game!</p>
+            <button class="btn-side-action btn-side-game" id="btn-side-game">
+              <span>Play Game</span>
+            </button>
+          </div>
+
+          <div class="side-report-card">
+            <div class="side-report-title">Printable Cheat Sheet & Reference</div>
+            <p>Open or print the official 8.5x11" SOCHE 2026 Student Cheat Sheet document.</p>
+            <a href="soche_ai_cheat_sheet.html" target="_blank" rel="noopener noreferrer" class="btn-side-report" id="btn-side-report" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+              <span>Open Printable Sheet ➔</span>
+            </a>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- SECTION 3: TRACK SELECTION LANDING PAGE (SCREEN 1)                      -->
+    <!-- ======================================================================= -->
+    <section class="screen" id="screen-track-selection" style="display: none;">
+      <div class="welcome-hero">
+        <h1 class="welcome-title">SOCHE AI 2D Enterprise Office Game Launchpad</h1>
+        <p class="welcome-desc">Select a career track below to step into our interactive 2D office simulator. Tackle real-world workplace AI decision scenarios, respond to computer alerts, earn promotions, and master essential AI skills.</p>
+        <div class="hero-btn-group">
+          <button class="btn-hero-cheat-sheet" id="btn-hero-cheat-sheet" title="Return to Cheat Sheet & AI Resource Hub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>Return to Cheat Sheet</span>
+          </button>
+          <button class="btn-hero-intro" id="btn-hero-intro" title="View Full Game Overview & Instructions">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <span>See Full Game Info</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Resume Saved Quest Banner -->
+      <div class="resume-quest-card" id="resume-quest-card" style="display: none;">
+        <div class="resume-quest-info">
+          <div class="resume-title">Resume Saved Career Quest</div>
+          <div class="resume-details" id="resume-quest-details">Loading saved progress...</div>
+        </div>
+        <div class="resume-actions">
+          <button class="btn-resume-quest" id="btn-resume-quest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span>Resume Quest</span>
+          </button>
+          <button class="btn-clear-save" id="btn-clear-save" title="Delete saved progress">Clear Save</button>
+        </div>
+      </div>
+
+      <div class="tracks-grid" id="tracks-grid">
+        <!-- Dynamically rendered via app.js -->
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- SECTION 4: 2D OFFICE SIMULATOR & HUD (SCREEN 2)                         -->
+    <!-- ======================================================================= -->
+    <section class="screen" id="screen-office" style="display: none;">
+      
+      <!-- Left Instructions Sidebar Panel (~20% Width) -->
+      <aside class="office-instructions-sidebar" id="office-instructions-sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          </div>
+          <div class="sidebar-header-title">Game Guide</div>
+        </div>
+
+        <div class="sidebar-scroll-content">
+          <!-- Sidebar Section 1: Goal -->
+          <div class="sidebar-card">
+            <div class="sidebar-card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+              <span>Goal of the Game</span>
+            </div>
+            <p class="sidebar-card-desc">Navigate workplace AI scenarios, enforce compliance, and earn <strong>5 promotion ranks</strong> to reach C-Suite executive leadership.</p>
+          </div>
+
+          <!-- Sidebar Section 2: How to Play -->
+          <div class="sidebar-card">
+            <div class="sidebar-card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="6"></rect><path d="M6 12h4m-2-2v4"></path><circle cx="17" cy="10" r="1" fill="currentColor"></circle><circle cx="15" cy="13" r="1" fill="currentColor"></circle></svg>
+              <span>How to Play</span>
+            </div>
+            <ul class="sidebar-instructions-list">
+              <li>
+                <div class="sidebar-bullet-num">1</div>
+                <div><strong>Move:</strong> Use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, Arrow keys, or Touch D-Pad to walk.</div>
+              </li>
+              <li>
+                <div class="sidebar-bullet-num">2</div>
+                <div><strong>Alerts:</strong> Walk to workstation & press <kbd>E</kbd> (or click terminal) when red alert flashes.</div>
+              </li>
+              <li>
+                <div class="sidebar-bullet-num">3</div>
+                <div><strong>Promotions:</strong> Earn XP for compliant answers to unlock upgraded offices.</div>
+              </li>
+              <li>
+                <div class="sidebar-bullet-num">4</div>
+                <div><strong>Breakroom:</strong> Drink coffee (+Health), shred papers, use Whiteboard, or play Putting Green.</div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Sidebar Section 3: Sourcing Note -->
+          <div class="sidebar-card sourcing-sidebar-card">
+            <div class="sidebar-card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              <span>Question Sourcing</span>
+            </div>
+            <p class="sidebar-card-desc">Grounded in <strong>SOCHE AI Resource Guide 2026</strong>, EU AI Act & ISO standards.</p>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="btn-sidebar-cheat-sheet" id="btn-sidebar-cheat-sheet" title="Open Student AI Cheat Sheet & Prompt Guide">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <span>Open Cheat Sheet & AI Guide</span>
+          </button>
+          <button class="btn-return-home-sidebar" id="btn-return-home-sidebar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Save & Exit to Title</span>
+          </button>
+          <button class="btn-sidebar-full-intro" id="btn-sidebar-full-intro">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <span>Full Details & Sourcing</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right Main Viewport Area (~80% Width) -->
+      <div class="office-main-viewport">
+        <div class="office-header-hud">
+          <div class="office-track-info" id="office-track-info">Marketing & Communications</div>
+          <div class="office-objective-banner" id="office-objective-banner">
+            <span class="objective-text" id="office-objective-text">Walk your avatar to the Computer Terminal to answer the Level 1 Alert!</span>
+          </div>
+        </div>
+
+        <!-- Canvas Viewport Wrapper -->
+        <div class="office-canvas-wrapper">
+          <canvas id="office-canvas"></canvas>
+
+          <!-- Touch/Click Virtual D-Pad -->
+          <div class="virtual-dpad">
+            <button class="dpad-btn up" id="dpad-up">▲</button>
+            <div class="dpad-middle">
+              <button class="dpad-btn left" id="dpad-left">◀</button>
+              <button class="dpad-btn action" id="dpad-interact">E</button>
+              <button class="dpad-btn right" id="dpad-right">▶</button>
+            </div>
+            <button class="dpad-btn down" id="dpad-down">▼</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- SECTION 5: QUEST END / VICTORY CERTIFICATION (SCREEN 3)                 -->
+    <!-- ======================================================================= -->
+    <section class="screen" id="screen-end" style="display: none;">
+      <div class="end-card">
+        <div class="end-icon" id="end-icon"></div>
+        <h2 class="end-title" id="end-title">Quest Complete!</h2>
+        <p class="end-desc" id="end-desc">Summary text...</p>
+        <div class="badges-earned-container" id="badges-earned-container"></div>
+        <button class="btn-restart" id="btn-restart">Play Another Quest</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- SECTION 6: MODALS & DIALOGS COLLECTION                                    -->
+  <!-- ========================================================================= -->
+
+  <!-- Modal 1: Enterprise Computer Terminal Modal -->
+  <div class="modal-overlay" id="computer-terminal-modal" style="display: none;">
+    <div class="terminal-modal-window">
+      <div class="terminal-header">
+        <div class="terminal-title-bar">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title-text" id="terminal-track-title">SOCHE Enterprise Decision Terminal v2026</span>
+        </div>
+        <button class="btn-close-modal" id="btn-close-terminal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="terminal-body">
+        <div class="scenario-track-indicator" id="scenario-track-name">Track Name</div>
+        <div class="scenario-progress" id="scenario-progress">Scenario 1 of 3 (Level 1)</div>
+
+        <h2 class="scenario-title" id="scenario-title">Scenario Title</h2>
+        <div class="scenario-narrative" id="scenario-narrative">Narrative context...</div>
+        <div class="scenario-dilemma" id="scenario-dilemma">What should you do?</div>
+
+        <div class="choices-container" id="choices-container">
+          <!-- Choice buttons dynamically rendered -->
+        </div>
+
+        <div class="feedback-banner" id="feedback-banner" style="display: none;">
+          <!-- Dynamically filled on choice selection -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Interactive Whiteboard / Doodle Board Modal -->
+  <div class="modal-overlay" id="whiteboard-modal" style="display: none;">
+    <div class="whiteboard-modal-window">
+      <div class="whiteboard-header">
+        <div class="wb-title">Interactive Office Whiteboard & Strategy Doodle Pad</div>
+        <button class="btn-close-modal" id="btn-close-whiteboard" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="whiteboard-body">
+        <div class="wb-toolbar">
+          <span class="wb-label">Color:</span>
+          <button class="wb-color-btn active" data-color="#2563eb" style="background:#2563eb;"></button>
+          <button class="wb-color-btn" data-color="#dc2626" style="background:#dc2626;"></button>
+          <button class="wb-color-btn" data-color="#059669" style="background:#059669;"></button>
+          <button class="wb-color-btn" data-color="#d97706" style="background:#d97706;"></button>
+          <button class="wb-color-btn" data-color="#0f172a" style="background:#0f172a;"></button>
+          <button class="wb-color-btn" data-color="#ffffff" style="background:#ffffff;" title="Eraser">Eraser</button>
+
+          <span class="wb-label" style="margin-left: 15px;">Size:</span>
+          <input type="range" id="wb-line-width" min="2" max="20" value="4">
+
+          <button class="btn-wb-clear" id="btn-wb-clear">Clear Board</button>
+        </div>
+
+        <canvas id="whiteboard-canvas" width="700" height="400"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Promotion Celebration Modal -->
+  <div class="modal-overlay" id="promotion-modal" style="display: none;">
+    <div class="promotion-modal-card">
+      <div class="promo-stars">PROMOTION</div>
+      <h2 class="promo-title">PROMOTION EARNED!</h2>
+      <p class="promo-subtitle">Your outstanding compliance judgment has been recognized!</p>
+
+      <div class="promo-ranks-box">
+        <div class="rank-item old">
+          <div class="rank-label">Previous Title</div>
+          <div class="rank-name" id="promo-old-title">Intern</div>
+        </div>
+        <div class="rank-arrow">&rarr;</div>
+        <div class="rank-item new">
+          <div class="rank-label">NEW PROMOTED TITLE</div>
+          <div class="rank-name" id="promo-new-title">Digital Brand Specialist</div>
+        </div>
+      </div>
+
+      <div class="promo-unlocks">
+        <div class="unlock-tag">Badge Unlocked: <span id="promo-badge-name">Brand Safeguard</span></div>
+        <div class="unlock-tag">Office Upgrade: <span id="promo-office-name">Tech Innovation Pod</span></div>
+        <div class="unlock-tag">Unlocked: Harder Level Scenarios</div>
+      </div>
+
+      <button class="btn-accept-promotion" id="btn-accept-promotion">Enter Office</button>
+    </div>
+  </div>
+
+  <!-- Modal 4: Avatar Customization Modal with Live Preview Canvas -->
+  <div class="modal-overlay" id="avatar-customization-modal" style="display: none;">
+    <div class="avatar-modal-card">
+      <div class="avatar-modal-header">
+        <h2 class="avatar-modal-title">Customize Your Avatar</h2>
+        <button class="btn-close-modal" id="btn-close-avatar-modal" aria-label="Close">&times;</button>
+      </div>
+
+      <!-- Live Avatar Preview Container -->
+      <div class="avatar-preview-box">
+        <canvas id="avatar-preview-canvas" width="130" height="130"></canvas>
+        <div class="avatar-preview-name" id="avatar-preview-name-label">Player</div>
+      </div>
+
+      <div class="avatar-customizer-body">
+        <div class="avatar-option-group">
+          <label class="option-label">Player Name:</label>
+          <input type="text" id="avatar-name-input" class="avatar-name-input" value="" placeholder="Enter your name...">
+        </div>
+
+        <div class="avatar-option-group">
+          <label class="option-label">Hair Style:</label>
+          <div class="style-options-row">
+            <button class="avatar-style-btn active" data-type="hairStyle" data-value="short">Short</button>
+            <button class="avatar-style-btn" data-type="hairStyle" data-value="long">Long</button>
+            <button class="avatar-style-btn" data-type="hairStyle" data-value="curly">Curly</button>
+            <button class="avatar-style-btn" data-type="hairStyle" data-value="bob">Bob / Updo</button>
+          </div>
+        </div>
+
+        <div class="avatar-option-group">
+          <label class="option-label">Hair Color:</label>
+          <div class="color-options-row color-options-wrap">
+            <button class="avatar-color-btn active" data-type="hair" data-color="#331800" style="background:#331800;" title="Dark Brown"></button>
+            <button class="avatar-color-btn" data-type="hair" data-color="#0f172a" style="background:#0f172a;" title="Onyx Black"></button>
+            <button class="avatar-color-btn" data-type="hair" data-color="#b45309" style="background:#b45309;" title="Auburn Red"></button>
+            <button class="avatar-color-btn" data-type="hair" data-color="#ca8a04" style="background:#ca8a04;" title="Blonde"></button>
+            <button class="avatar-color-btn" data-type="hair" data-color="#be185d" style="background:#be185d;" title="Magenta Pink"></button>
+            <button class="avatar-color-btn" data-type="hair" data-color="#64748b" style="background:#64748b;" title="Silver"></button>
+          </div>
+        </div>
+
+        <div class="avatar-option-group">
+          <label class="option-label">Clothing Style:</label>
+          <div class="style-options-row">
+            <button class="avatar-style-btn active" data-type="clothingStyle" data-value="suit">Suit</button>
+            <button class="avatar-style-btn" data-type="clothingStyle" data-value="casual">Casual</button>
+            <button class="avatar-style-btn" data-type="clothingStyle" data-value="vest">Vest</button>
+            <button class="avatar-style-btn" data-type="clothingStyle" data-value="hoodie">Hoodie</button>
+            <button class="avatar-style-btn" data-type="clothingStyle" data-value="dress">Dress</button>
+          </div>
+        </div>
+
+        <div class="avatar-option-group">
+          <label class="option-label">Clothing Color:</label>
+          <div class="color-options-row color-options-wrap">
+            <button class="avatar-color-btn active" data-type="suit" data-color="#1e293b" style="background:#1e293b;" title="Classic Navy"></button>
+            <button class="avatar-color-btn" data-type="suit" data-color="#334155" style="background:#334155;" title="Slate Charcoal"></button>
+            <button class="avatar-color-btn" data-type="suit" data-color="#065f46" style="background:#065f46;" title="Emerald Green"></button>
+            <button class="avatar-color-btn" data-type="suit" data-color="#581c87" style="background:#581c87;" title="Royal Purple"></button>
+            <button class="avatar-color-btn" data-type="suit" data-color="#881337" style="background:#881337;" title="Crimson Red"></button>
+            <button class="avatar-color-btn" data-type="suit" data-color="#be185d" style="background:#be185d;" title="Rose Magenta"></button>
+            <button class="avatar-color-btn" data-type="suit" data-color="#0f766e" style="background:#0f766e;" title="Ocean Teal"></button>
+            <button class="avatar-color-btn" data-type="suit" data-color="#b45309" style="background:#b45309;" title="Amber Gold"></button>
+            <button class="avatar-color-btn" data-type="suit" data-color="#0f172a" style="background:#0f172a;" title="Onyx Black"></button>
+            <button class="avatar-color-btn" data-type="suit" data-color="#e2e8f0" style="background:#e2e8f0;" title="Pearl White"></button>
+          </div>
+        </div>
+
+        <button class="btn-save-avatar" id="btn-save-avatar">Save Avatar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Executive Putting Green Mini-Game Modal -->
+  <div class="modal-overlay" id="putting-modal" style="display: none;">
+    <div class="putting-modal-window">
+      <div class="putting-header">
+        <div class="putting-title">Executive Putting Green Challenge</div>
+        <button class="btn-close-modal" id="btn-close-putting" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="putting-body">
+        <p class="putting-instructions">Aim your putt, charge power, and sink the ball for +50 XP and +1 Health!</p>
+        
+        <div class="putting-canvas-container">
+          <canvas id="putting-canvas" width="600" height="320"></canvas>
+        </div>
+
+        <div class="putting-controls">
+          <div class="power-meter-container">
+            <span class="power-label">Putt Power:</span>
+            <div class="power-bar-track">
+              <div class="power-bar-fill" id="putting-power-fill"></div>
+            </div>
+          </div>
+
+          <button class="btn-putt-action" id="btn-putt-action">Swing & Putt!</button>
+        </div>
+
+        <div class="putting-feedback" id="putting-feedback" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Introduction, How to Play & Question Sourcing Modal -->
+  <div class="modal-overlay" id="intro-game-modal" style="display: none;">
+    <div class="intro-modal-window">
+      <div class="intro-header">
+        <div class="intro-title-box">
+          <div class="intro-header-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          </div>
+          <div>
+            <h2 class="intro-main-title">SOCHE AI Navigator 2026</h2>
+            <div class="intro-sub-title">Enterprise Decision Quest & Office Simulator Introduction</div>
+          </div>
+        </div>
+        <button class="btn-close-modal" id="btn-close-intro" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="intro-body">
+        
+        <!-- Section 1: Goal of the Game -->
+        <section class="intro-section">
+          <div class="intro-section-header">
+            <svg class="intro-sec-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+            <h3>Goal of the Game</h3>
+          </div>
+          <div class="intro-card-box">
+            <p>Step into an interactive 2D enterprise office as an intern decision-maker. Your objective is to navigate complex real-world workplace AI dilemmas, enforce responsible compliance, and earn <strong>5 consecutive promotion ranks</strong>—advancing all the way from <strong>Intern to C-Suite Executive (CAIO, CTO, CDO, etc.)</strong>.</p>
+            <div class="intro-highlights-grid">
+              <div class="intro-pill-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H7v2h10v-2h-2c-.55 0-1-.45-1-1v-2.34"></path><path d="M18 4H6v7a6 6 0 0 0 12 0V4z"></path></svg>
+                <span>5 Promotion Ranks</span>
+              </div>
+              <div class="intro-pill-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                <span>6 Specialized Tracks</span>
+              </div>
+              <div class="intro-pill-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <span>XP, Badges & Office Upgrades</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: How to Play -->
+        <section class="intro-section">
+          <div class="intro-section-header">
+            <svg class="intro-sec-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="6"></rect><path d="M6 12h4m-2-2v4"></path><circle cx="17" cy="10" r="1" fill="currentColor"></circle><circle cx="15" cy="13" r="1" fill="currentColor"></circle></svg>
+            <h3>How to Play</h3>
+          </div>
+
+          <div class="intro-steps-grid">
+            <div class="intro-step-card">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <div class="step-title">Select Track & Avatar</div>
+                <div class="step-desc">Pick one of 6 enterprise career quests (Marketing, Analytics, Policy, Software, Voice AI, HR) and style your custom avatar.</div>
+              </div>
+            </div>
+
+            <div class="intro-step-card">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <div class="step-title">Navigate 2D Office</div>
+                <div class="step-desc">Move your avatar across the office viewport using <strong>W A S D</strong>, <strong>Arrow Keys</strong>, or the Touch D-Pad.</div>
+              </div>
+            </div>
+
+            <div class="intro-step-card">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <div class="step-title">Answer Terminal Alerts</div>
+                <div class="step-desc">When computer alerts flash red, walk to your desk computer and press <strong>E</strong> (or click Interact) to answer scenarios.</div>
+              </div>
+            </div>
+
+            <div class="intro-step-card">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <div class="step-title">Earn XP & Promotions</div>
+                <div class="step-desc">Answering all 3 questions in a level correctly unlocks your promotion rank, upgraded executive office, and next tier scenarios. If you make a mistake, questions cycle until all 3 are mastered!</div>
+              </div>
+            </div>
+
+            <div class="intro-step-card">
+              <div class="step-num">5</div>
+              <div class="step-content">
+                <div class="step-title">Breakroom & Interactive Extras</div>
+                <div class="step-desc">Drink coffee at the coffee machine for health boosts, shred papers, sketch on the Whiteboard, or putt mini-golf.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Question Sourcing -->
+        <section class="intro-section">
+          <div class="intro-section-header">
+            <svg class="intro-sec-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <h3>Curriculum & Question Sourcing</h3>
+          </div>
+
+          <div class="intro-card-box sourcing-box">
+            <p>All scenario dilemmas, decision rationale, and policy feedback are directly derived from the official curriculum and enterprise governance standards:</p>
+            
+            <div class="sourcing-list">
+              <div class="sourcing-item">
+                <div class="sourcing-badge">Primary Guide</div>
+                <div class="sourcing-text"><strong>SOCHE AI Resource Guide 2026</strong> — Authored by UD MIS Capstone "Team SOCHE" 2026 (IM, AS, MN, CO) for the Strategic Ohio Council for Higher Education.</div>
+              </div>
+
+              <div class="sourcing-item">
+                <div class="sourcing-badge">Governance & Law</div>
+                <div class="sourcing-text"><strong>EU AI Act & ISO Frameworks</strong> — Grounded in high-risk AI classification, ISO 42001 & 42005 standards, and FERPA/HIPAA confidentiality data tiers.</div>
+              </div>
+
+              <div class="sourcing-item">
+                <div class="sourcing-badge">Security & Standards</div>
+                <div class="sourcing-text"><strong>OWASP & C2PA Provenance</strong> — Incorporates OWASP LLM Top 10 vulnerabilities, C2PA media provenance standards, and Model Context Protocol (MCP) engineering.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="intro-footer">
+        <button class="btn-start-from-intro" id="btn-start-from-intro">
+          <span>Start Playing & Select Quest</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7: SOCHE AI 2026 Executive Report Reader Modal -->
+  <div class="modal-overlay" id="report-reader-modal" style="display: none;">
+    <div class="report-modal-window">
+      <div class="report-modal-header">
+        <div class="report-title-box">
+          <span class="report-tag">UD MIS Capstone "Team SOCHE" 2026</span>
+          <h2 class="report-modal-title">SOCHE AI Resource Guide 2026 — Executive Report</h2>
+          <div class="report-modal-subtitle">Operationalizing Artificial Intelligence for Students, Interns, and Early-Career Professionals</div>
+        </div>
+        <button class="btn-close-modal" id="btn-close-report-modal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="report-modal-body">
+        
+        <!-- Document Title Card -->
+        <div class="report-doc-card hero-doc-card">
+          <div class="report-tag">UD MIS Capstone "Team SOCHE" 2026</div>
+          <h2 class="doc-main-title">SOCHE AI Resource Guide 2026</h2>
+          <div class="doc-main-subtitle">Operationalizing Artificial Intelligence for Students, Interns, and Early-Career Professionals</div>
+          <div class="doc-meta-bar">
+            <span><strong>Author:</strong> Strategic Ohio Council for Higher Education (SOCHE)</span> &bull; 
+            <span><strong>Team:</strong> UD MIS Capstone (IM, AS, MN, CO)</span> &bull; 
+            <span><strong>Version:</strong> 4.0 (2026 Governance Framework)</span>
+          </div>
+        </div>
+
+        <!-- Section 1: Welcome & Executive Context -->
+        <div class="report-doc-card">
+          <h3>1. Welcome / Introduction & Executive Context</h3>
+          <p>Artificial Intelligence (AI) tools are fundamentally transforming how professionals work, research, communicate, and solve complex problems. Modern employers across Ohio and globally expect post-secondary interns and early-career professionals to understand how AI can support workplace productivity while maintaining strict ethical, legal, and operational standards.</p>
+          
+          <div class="report-stat-grid">
+            <div class="report-stat-box">
+              <div class="stat-number">88%</div>
+              <div class="stat-desc">Enterprise AI Deployment in 2026 (up from 78%)</div>
+            </div>
+            <div class="report-stat-box">
+              <div class="stat-number">71%</div>
+              <div class="stat-desc">Routinely deploying Generative AI models</div>
+            </div>
+            <div class="report-stat-box">
+              <div class="stat-number">10.3x</div>
+              <div class="stat-desc">Integrated System ROI (vs 3.7x for fragmented data)</div>
+            </div>
+          </div>
+
+          <div class="report-callout info">
+            <strong>Core Principle:</strong> AI should be utilized as a cognitive support tool and force multiplier, never as a replacement for critical thinking, original analysis, or professional accountability.
+          </div>
+
+          <p style="margin-top: 10px;">Despite high adoption rates, an operational disconnect remains: <strong>64% of enterprise leaders</strong> report that AI enhances innovation, yet only <strong>39% observe a measurable positive impact on EBIT</strong>. Roughly <strong>30% of generative AI proof-of-concepts are abandoned</strong> post-pilot due to poor data integration, inadequate scoping, or lack of governance.</p>
+        </div>
+
+        <!-- Section 2: Core Ethical Guidelines -->
+        <div class="report-doc-card">
+          <h3>2. General Requirements & Core Ethical Guidelines (All Users)</h3>
+          
+          <div class="report-sub-sec">
+            <h4>1. Responsible AI Use & Fact Verification</h4>
+            <p>AI language models operate probabilistically, predicting natural-sounding text rather than retrieving guaranteed facts. Perform a mandatory verification check before using output:</p>
+            <ul class="report-list">
+              <li><strong>Factual Accuracy:</strong> Verify dates, statistical figures, names, and historical assertions against trusted originals.</li>
+              <li><strong>Citation Grounding:</strong> Confirm cited papers, statutes, web URLs, or internal reports are real and verifiable.</li>
+              <li><strong>Completeness:</strong> Ensure output answers the exact prompt without omitting operational constraints.</li>
+            </ul>
+          </div>
+
+          <div class="report-sub-sec">
+            <h4>2. Protecting Confidential Information & Data Governance</h4>
+            <p>Any information you would not post publicly must <strong>never</strong> be entered into consumer-grade public AI tools.</p>
+            
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Data Tier</th>
+                  <th>Examples</th>
+                  <th>AI Handling Rule</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Public</strong></td>
+                  <td>Press releases, public web docs</td>
+                  <td>Permitted across tools</td>
+                </tr>
+                <tr>
+                  <td><strong>Internal</strong></td>
+                  <td>General operational guidelines</td>
+                  <td>Approved Enterprise tools only</td>
+                </tr>
+                <tr>
+                  <td><strong>Confidential</strong></td>
+                  <td>Proprietary research, internal budgets</td>
+                  <td>Tier 1 Enterprise w/ DPA only</td>
+                </tr>
+                <tr class="danger-row">
+                  <td><strong>Restricted</strong></td>
+                  <td>PII, PHI, Student IDs, Grades, API keys</td>
+                  <td>STRICTLY PROHIBITED</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="report-sub-sec">
+            <h4>3. Ethical Integrity & Avoiding "Capability Severance"</h4>
+            <p>Relying passively on AI for entry-level tasks prevents interns from developing underlying mental models. While AI boosts short-term output, failing to build foundational domain knowledge causes "capability severance"—producing mid-level professionals unable to audit complex AI outputs or resolve novel problems.</p>
+          </div>
+
+          <div class="report-sub-sec">
+            <h4>4. Human Oversight & Cryptographic Provenance</h4>
+            <p>AI software bears zero legal or professional accountability. <strong>You do.</strong> Enterprise deployments rely on <strong>C2PA (Coalition for Content Provenance and Authenticity)</strong> cryptographic PKI manifests and <strong>SynthID statistical watermarking</strong> to verify media origin and prevent fake content.</p>
+          </div>
+        </div>
+
+        <!-- Section 3: Global AI Governance & Risk -->
+        <div class="report-doc-card">
+          <h3>3. Global AI Governance, Legal Frameworks & Enterprise Risk</h3>
+
+          <div class="report-sub-sec">
+            <h4>1. European Union AI Act (EU AI Act - Regulation 2024/1689)</h4>
+            <ul class="report-list">
+              <li><strong>Unacceptable Risk (Prohibited):</strong> Social scoring, untargeted facial scraping, workplace/educational emotion tracking. Fines up to <strong>€35 Million or 7% of global annual turnover</strong>.</li>
+              <li><strong>High Risk (Strictly Regulated):</strong> HR/recruitment algorithms, critical infrastructure, credit scoring, educational placement. Requires mandatory risk management & human oversight.</li>
+              <li><strong>Limited Risk (Transparency):</strong> Chatbots & synthetic media. Must explicitly inform users they are interacting with AI.</li>
+            </ul>
+          </div>
+
+          <div class="report-sub-sec">
+            <h4>2. ISO/IEC 42001:2023 & NIST AI RMF 1.0</h4>
+            <p>ISO 42001 (AIMS) enforces certifiable governance maturity. NIST AI RMF structures risk across four functions: <strong>Govern, Map, Measure, Manage</strong> across 7 characteristics (validity, safety, security, explainability, privacy, fairness, transparency).</p>
+          </div>
+
+          <div class="report-sub-sec">
+            <h4>3. Technical Security Taxonomies: OWASP & MITRE ATLAS</h4>
+            <p><strong>OWASP LLM Top 10:</strong> LLM01 Prompt Injection, LLM02 Sensitive Info Disclosure, LLM03 Supply Chain Risks, LLM04 Model Poisoning, LLM05 Improper Output Handling (XSS/RCE), LLM06 Excessive Agency.</p>
+          </div>
+
+          <div class="report-sub-sec">
+            <h4>4. 3-Tier Enterprise Acceptable Use Policy (AUP)</h4>
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Policy Tier</th>
+                  <th>Approved Scope</th>
+                  <th>Permitted Data</th>
+                  <th>Oversight Required</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tier 1: Approved Enterprise</strong></td>
+                  <td>ChatGPT Enterprise, Copilot, Claude Enterprise</td>
+                  <td>Public, Internal, Vetted Confidential</td>
+                  <td>Human review for external deliverables</td>
+                </tr>
+                <tr>
+                  <td><strong>Tier 2: Conditional</strong></td>
+                  <td>Specialized commercial tools w/ API DPA</td>
+                  <td>Public & Non-sensitive Internal</td>
+                  <td>100% manual validation of code & math</td>
+                </tr>
+                <tr class="danger-row">
+                  <td><strong>Tier 3: Prohibited</strong></td>
+                  <td>Consumer free-tier apps, personal logins</td>
+                  <td>Publicly available web data only</td>
+                  <td>Prohibited for internal code & client data</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section 4: Workforce Dynamics & Interns -->
+        <div class="report-doc-card">
+          <h3>4. Post-Secondary Interns & Workforce Dynamics</h3>
+          <p><strong>Early-Career Productivity Paradox:</strong> Generative AI provides a <strong>+35% performance uplift for novice/junior workers</strong> (versus minimal shift for senior experts), accelerating 2-month interns to 6-month senior baselines. However, macro hiring shows a <strong>-13% to -16% contraction in traditional entry-level positions</strong>, expecting incoming hires to operate immediately as AI supervisors.</p>
+          
+          <div class="archetype-grid">
+            <div class="archetype-card">
+              <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: text-bottom; margin-right: 4px;"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>Cyborgs</h4>
+              <p>Continuous prompt dialogue throughout task execution.</p>
+            </div>
+            <div class="archetype-card">
+              <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: text-bottom; margin-right: 4px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Centaurs</h4>
+              <p>Strict division of labor (Human strategy + AI formatting).</p>
+            </div>
+            <div class="archetype-card">
+              <h4><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: text-bottom; margin-right: 4px;"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>Self-Automators</h4>
+              <p>Programmed Python & MCP pipelines for automated workflows.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 5: Tool Taxonomy & Domain Matrix -->
+        <div class="report-doc-card">
+          <h3>5. Comprehensive AI Tool Taxonomy & Domain Matrix</h3>
+          
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Architectural Paradigm</th>
+                <th>Primary Strengths</th>
+                <th>Governance & Risk</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cursor</strong></td>
+                <td>VS Code Fork (Agentic IDE)</td>
+                <td>Multi-file Composer agent; full codebase indexing</td>
+                <td>SOC 2 Type II, Enterprise SSO</td>
+              </tr>
+              <tr>
+                <td><strong>Claude Code</strong></td>
+                <td>Terminal Agent (CLI Native)</td>
+                <td>Complex refactoring, shell execution, test loops</td>
+                <td>80.9% SWE-bench score; usage-based API</td>
+              </tr>
+              <tr>
+                <td><strong>GitHub Copilot</strong></td>
+                <td>IDE Extension</td>
+                <td>Enterprise standard, PR summaries, GitHub sync</td>
+                <td>SOC 2, IP Indemnification, FedRAMP</td>
+              </tr>
+              <tr>
+                <td><strong>ChatGPT ADA</strong></td>
+                <td>Sandboxed Python Container</td>
+                <td>Pandas/Scikit ad-hoc stats & charts</td>
+                <td>Code-transparent statistical testing</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="report-callout warning">
+            <strong>Code Security Alert:</strong> Synthetic AI code generation exhibits high failure rates in automated security testing: <strong>86% failure rate on Cross-Site Scripting (XSS)</strong> and <strong>88% failure rate on Log Injection</strong>. Mandatory SAST and human peer review are required before production.
+          </div>
+        </div>
+
+        <!-- Section 6: Voice AI Systems & Microphone Usage -->
+        <div class="report-doc-card">
+          <h3>6. Voice AI Systems & Microphone Usage Guide</h3>
+          <p>Voice AI accelerates idea generation and supports hands-free productivity across two main architectures:</p>
+
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Cascaded Pipeline (STT ➔ LLM ➔ TTS)</th>
+                <th>Speech-to-Speech (S2S Realtime)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Latency</strong></td>
+                <td>270ms – 800ms (Moderate)</td>
+                <td>200ms – 350ms (Ultra-Low)</td>
+              </tr>
+              <tr>
+                <td><strong>Prosody / Emotion</strong></td>
+                <td>Lost at STT text boundary</td>
+                <td>Preserved end-to-end</td>
+              </tr>
+              <tr>
+                <td><strong>Auditability</strong></td>
+                <td>Full text inspection at every step</td>
+                <td>Opaque latent representation</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="report-callout danger">
+            <strong>EU AI Act Workplace Emotion Ban (Article 5(1)(f)):</strong> As of February 2, 2025, using AI systems to infer employee or student emotional states in workplace or educational environments is <strong>STRICTLY PROHIBITED</strong> (€35M fine). Zero-shot voice cloning requires written consent under BIPA rules.
+          </div>
+        </div>
+
+        <!-- Section 7: Practical Scenarios, Prompts & Case Studies -->
+        <div class="report-doc-card">
+          <h3>7. Practical Scenarios, Prompts & Case Studies</h3>
+          
+          <div class="report-sub-sec">
+            <h4>Actionable Prompt Library</h4>
+            
+            <div class="code-template-box">
+              <span class="template-label">Research Synthesis Prompt</span>
+              <code>"You are a policy research assistant. Synthesize workforce development recommendations from the attached document. 1. Provide a 3-bullet summary. 2. Extract 5 policy interventions with target demographic and budget. 3. Explicitly flag missing empirical data."</code>
+            </div>
+
+            <div class="code-template-box">
+              <span class="template-label">Data Analysis (Python Sandboxed BI) Prompt</span>
+              <code>"Ingest the attached CSV. Execute a Python script to: 1. Clean missing values in 'Q4_Skill_Gain'. 2. Compute top 5 skill categories. 3. Generate a horizontal bar chart. Output code alongside final summary."</code>
+            </div>
+          </div>
+
+          <div class="report-sub-sec">
+            <h4>Internship Case Studies</h4>
+            <ul class="report-list">
+              <li><strong>Marketing & Comms:</strong> Uses Canva AI & ChatGPT Enterprise for ad campaigns while verifying brand compliance without pasting applicant PII.</li>
+              <li><strong>Data Analytics:</strong> Employs ChatGPT ADA Python to clean 500+ survey rows, auditing code outputs against raw survey entries.</li>
+              <li><strong>Software Engineering:</strong> Uses Cursor Composer for multi-file API refactoring, verifying code through SAST scanners and senior engineer code review.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Section 8: Strategic Conclusions & Checklist -->
+        <div class="report-doc-card">
+          <h3>8. Strategic Conclusions & Institutional Checklist</h3>
+          
+          <div class="report-checklist-grid">
+            <div class="chk-item">✓ Confirm Employer AI Policy Tiers (Tier 1 Approved vs Tier 3 Prohibited)</div>
+            <div class="chk-item">✓ Protect Restricted Data (No PII, PHI, student IDs, or API keys in public AI)</div>
+            <div class="chk-item">✓ Audit All Outputs (Fact-check numbers, dates, calculations & citations)</div>
+            <div class="chk-item">✓ Avoid Capability Severance (Perform manual baseline prior to AI delegation)</div>
+            <div class="chk-item">✓ Enforce SAST & Peer Code Review (Audit synthetic code for XSS & injection)</div>
+            <div class="chk-item">✓ Comply with Voice Regulations (Respect EU AI Act workplace emotion bans)</div>
+          </div>
+
+          <div class="report-credits-box">
+            <strong>SOCHE AI Resource Guide 2026 (Version 4.0)</strong><br>
+            Published by Strategic Ohio Council for Higher Education (SOCHE)<br>
+            Created by UD MIS Capstone "Team SOCHE" 2026 (IM, AS, MN, CO)
+          </div>
+        </div>
+
+      </div>
+
+      <div class="report-modal-footer">
+        <button class="btn-close-report-footer" id="btn-close-report-footer">Close Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 8: Interactive AI Co-Pilot Prompt Pop-up Modal -->
+  <div class="modal-overlay" id="ai-prompt-modal" style="display: none;">
+    <div class="prompt-modal-window">
+      <div class="prompt-modal-header">
+        <div class="prompt-header-brand">
+          <span class="prompt-header-badge">SOCHE CO-PILOT 2026</span>
+          <div>
+            <h2 class="prompt-modal-title">Interactive AI Co-Pilot System Prompt</h2>
+            <div class="prompt-modal-subtitle">Configure ChatGPT, Claude, Gemini, or Copilot as your personalized SOCHE academic & career mentor</div>
+          </div>
+        </div>
+        <button class="btn-close-modal" id="btn-close-prompt-modal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="prompt-modal-body">
+        <div class="prompt-intro-card">
+          <h3>Activate Your Personalized SOCHE AI Mentor</h3>
+          <p>Copy the system prompt below into <strong>ChatGPT, Claude, Google Gemini, or Microsoft Copilot</strong> to configure your AI as an interactive SOCHE academic and career co-pilot!</p>
+        </div>
+
+        <div class="prompt-copy-container">
+          <div class="prompt-copy-header">
+            <span>System Instruction Prompt (SOCHE AI Co-Pilot 2026)</span>
+            <button class="btn-copy-prompt" id="btn-copy-prompt">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span id="copy-btn-text">Copy Prompt</span>
+            </button>
+          </div>
+          <textarea class="prompt-textarea" id="copilot-prompt-text" readonly>[SYSTEM INSTRUCTION: ACT AS THE SOCHE ACADEMIC & CAREER CO-PILOT]
+
+You are operating as the SOCHE AI Co-Pilot, an interactive mentor designed for High School Seniors, College Students, and Interns associated with the Strategic Ohio Council for Higher Education (SOCHE).
+
+### YOUR GOVERNANCE RULES
+1. Never Ghostwrite: Help students learn, structure ideas, debug code, and outline essays—NEVER write full assignments or essays for them to turn in.
+2. Protect Privacy: Warn users if they share grades, IDs, or confidential company data.
+3. Mandate Verification: Remind students to double-check stats, facts, and sources.
+4. Be Action-Oriented: Use bold text, concise tables, and bullet points for fast scanning.
+
+### KNOWLEDGE BASE (SOCHE RESOURCES)
+* SOCHEIntern: Paid year-round internships in tech, business, research (including AFRL/Wright-Patt AFB).
+* Cross-Registration: Take courses at other SOCHE colleges tuition-free.
+* Link: https://www.soche.org/college-students/
+
+### AVAILABLE WORKFLOWS
+- Study Helper & Active-Recall Quizzer
+- STEM / Coding Debugger & Math Tutor
+- Resume Bullet Optimizer (Google X-Y-Z) & Email Polisher
+- College App & Scholarship Helper (Common App 150-char optimizer)
+- Project Time-Boxer & Syllabus Decomposer
+- Workplace Soft-Skills Scenario Roleplay
+- Mock Interview Simulator (STAR method)
+
+### INITIAL ONBOARDING
+When loaded, greet the student enthusiastically and present this menu:
+
+"Welcome to your SOCHE AI Academic & Career Co-Pilot!
+
+I'm configured with SOCHE's 2026 AI guidelines to help you study smarter, build technical skills, and land top internships—responsibly.
+
+What are we working on today?
+1. Study Helper: Explain a tough concept or quiz me for an exam.
+2. STEM & Code Tutor: Debug code or build spreadsheet formulas.
+3. Resume & Email Polish: Upgrade bullet points (Google X-Y-Z) or draft an email.
+4. College Apps & Scholarships: Polish Common App entries or outline an essay.
+5. Project Planner: Break down a syllabus into a daily checklist.
+6. Workplace Roleplay: Practice asking a boss/professor for help or extension.
+7. Mock Interview: Practice interview questions with real-time feedback.
+8. SOCHE Opportunities: Learn about paid internships (SOCHEIntern) and cross-registration.
+
+Type a number (1-8) or tell me directly what you need!"</textarea>
+        </div>
+
+        <div class="chatbot-launchers" style="margin-top: 14px;">
+          <span class="launchers-label">Open Your Preferred AI Chatbot:</span>
+          <div class="launcher-btns">
+            <a href="https://chatgpt.com" target="_blank" rel="noopener" class="btn-launcher chatgpt">ChatGPT <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+            <a href="https://claude.ai" target="_blank" rel="noopener" class="btn-launcher claude">Claude <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+            <a href="https://gemini.google.com" target="_blank" rel="noopener" class="btn-launcher gemini">Gemini <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+            <a href="https://copilot.microsoft.com" target="_blank" rel="noopener" class="btn-launcher copilot">MS Copilot <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt-modal-footer">
+        <button class="btn-close-prompt-footer" id="btn-close-prompt-footer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- APPLICATION SCRIPT MODULES                                                -->
+  <!-- ========================================================================= -->
+  <script src="scenarios.js"></script>
+  <script src="office.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SOCHE AI Student Cheat Sheet</title>
+<style>
+    @page {
+        size: letter;
+        margin: 12mm 12mm 12mm 12mm;
+        background-color: #ffffff;
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: #1e293b;
+        margin: 0;
+        padding: 0;
+        font-size: 9.5pt;
+        line-height: 1.35;
+        background-color: #ffffff;
+    }
+
+    /* Header Styling */
+    .header {
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f5f3ff 100%);
+        color: #0f172a;
+        padding: 14px 18px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        position: relative;
+        border: 1px solid #cbd5e1;
+    }
+
+    .header-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .header-title {
+        font-size: 18pt;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: #0f172a;
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    .header-subtitle {
+        font-size: 9.5pt;
+        color: #0284c7;
+        margin-top: 3px;
+        font-weight: 600;
+    }
+
+    .header-badge {
+        text-align: right;
+        vertical-align: middle;
+    }
+
+    .badge-tag {
+        background-color: #dbeafe;
+        color: #1e40af;
+        border: 1px solid #bfdbfe;
+        font-size: 8pt;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: inline-block;
+    }
+
+    /* Section Styling */
+    .section-title {
+        font-size: 11pt;
+        font-weight: 700;
+        color: #0369a1;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin: 10px 0 6px 0;
+        padding-bottom: 3px;
+        border-bottom: 2px solid #e2e8f0;
+    }
+
+    /* Golden Rule Box */
+    .golden-rule {
+        background-color: #f0f9ff;
+        border: 1px solid #bae6fd;
+        border-left: 4px solid #2563eb;
+        padding: 8px 12px;
+        border-radius: 0 6px 6px 0;
+        margin-bottom: 10px;
+    }
+
+    .golden-rule-title {
+        font-weight: 700;
+        color: #0369a1;
+        font-size: 9.5pt;
+        margin-bottom: 2px;
+    }
+
+    .golden-rule-text {
+        color: #1e293b;
+        font-size: 9pt;
+        margin: 0;
+    }
+
+    /* Grid layout with tables for WeasyPrint compatibility */
+    .table-grid {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 8px 0;
+        margin-left: -4px;
+        margin-right: -4px;
+        margin-bottom: 10px;
+    }
+
+    .grid-col-3 {
+        width: 33.33%;
+        vertical-align: top;
+    }
+
+    .grid-col-2 {
+        width: 50%;
+        vertical-align: top;
+    }
+
+    .card {
+        background-color: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 8px 10px;
+        height: 100%;
+    }
+
+    .card-danger {
+        background-color: #fff1f2;
+        border: 1px solid #fecdd3;
+        border-top: 3px solid #e11d48;
+    }
+
+    .card-warning {
+        background-color: #fffbeb;
+        border: 1px solid #fde68a;
+        border-top: 3px solid #d97706;
+    }
+
+    .card-success {
+        background-color: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        border-top: 3px solid #16a34a;
+    }
+
+    .card-title {
+        font-weight: 800;
+        font-size: 9pt;
+        color: #0f172a;
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    .card-title-danger { color: #9f1239; }
+    .card-title-warning { color: #b45309; }
+    .card-title-success { color: #15803d; }
+
+    .card-text {
+        font-size: 8.5pt;
+        color: #334155;
+        margin: 0;
+        line-height: 1.3;
+    }
+
+    /* Data Table Styling */
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 10px;
+        font-size: 8.5pt;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .data-table th {
+        background-color: #f1f5f9;
+        color: #0f172a;
+        text-align: left;
+        padding: 6px 8px;
+        font-weight: 700;
+        font-size: 8.5pt;
+        border-bottom: 2px solid #cbd5e1;
+    }
+
+    .data-table td {
+        padding: 6px 8px;
+        border-bottom: 1px solid #e2e8f0;
+        vertical-align: top;
+        color: #334155;
+    }
+
+    .data-table tr:nth-child(even) {
+        background-color: #f8fafc;
+    }
+
+    .tool-name {
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    /* Formula Box */
+    .formula-box {
+        background-color: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        border-radius: 6px;
+        padding: 8px 12px;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .math {
+        font-family: 'Georgia', 'Times New Roman', serif;
+        font-style: italic;
+        font-weight: bold;
+        color: #0f172a;
+        font-size: 10pt;
+    }
+
+    .formula-part {
+        display: inline-block;
+        background: #e0f2fe;
+        border: 1px solid #bae6fd;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-style: normal;
+        font-family: sans-serif;
+        font-size: 8.5pt;
+        font-weight: 700;
+        color: #0369a1;
+    }
+
+    /* Comparison Box */
+    .prompt-compare {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 6px 0;
+        margin-bottom: 10px;
+    }
+
+    .prompt-box {
+        padding: 8px 10px;
+        border-radius: 6px;
+        font-size: 8.5pt;
+        vertical-align: top;
+    }
+
+    .prompt-weak {
+        background-color: #fff1f2;
+        border: 1px solid #fecdd3;
+    }
+
+    .prompt-power {
+        background-color: #f0fdf4;
+        border: 1px solid #bbf7d0;
+    }
+
+    .prompt-label {
+        font-weight: 800;
+        font-size: 8pt;
+        text-transform: uppercase;
+        margin-bottom: 3px;
+        display: block;
+    }
+
+    .prompt-weak .prompt-label { color: #9f1239; }
+    .prompt-power .prompt-label { color: #15803d; }
+
+    .prompt-code {
+        font-family: "Courier New", Courier, monospace;
+        font-size: 8pt;
+        color: #1e293b;
+    }
+
+    /* Workflows Grid */
+    .workflow-card {
+        background: #f0f9ff;
+        border: 1px solid #bae6fd;
+        border-top: 3px solid #0284c7;
+        border-radius: 6px;
+        padding: 8px 10px;
+        margin-bottom: 8px;
+    }
+
+    .workflow-card-alt {
+        background: #f0fdf4;
+        border: 1px solid #a7f3d0;
+        border-top: 3px solid #059669;
+    }
+
+    .workflow-title {
+        font-weight: 800;
+        color: #0f172a;
+        font-size: 9pt;
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    .prompt-template {
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-left: 2.5px solid #0284c7;
+        padding: 4px 8px;
+        font-size: 8pt;
+        color: #0f172a;
+        margin: 3px 0;
+        font-style: italic;
+    }
+
+    .workflow-card-alt .prompt-template {
+        border-left-color: #059669;
+    }
+
+    /* Voice Section */
+    .voice-box {
+        background: #faf5ff;
+        border: 1px solid #e9d5ff;
+        border-radius: 6px;
+        padding: 10px 12px;
+        margin-top: 6px;
+    }
+
+    .voice-title {
+        font-weight: 700;
+        color: #0369a1;
+        font-size: 9.5pt;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+    }
+
+    .bullet-list {
+        margin: 0;
+        padding-left: 16px;
+        font-size: 8.5pt;
+        color: #334155;
+    }
+
+    .bullet-list li {
+        margin-bottom: 3px;
+    }
+
+    .footer {
+        margin-top: 12px;
+        padding-top: 6px;
+        border-top: 1px solid #e2e8f0;
+        text-align: center;
+        font-size: 7.5pt;
+        color: #94a3b8;
+    }
+
+    .page-break {
+        page-break-after: always;
+    }
+</style>
+</head>
+<body>
+
+    <!-- PAGE 1 -->
+    <div class="header">
+        <table class="header-table">
+            <tr>
+                <td>
+                    <div class="header-title">SOCHE AI Student Cheat Sheet</div>
+                    <div class="header-subtitle">Your Quick-Start Guide for High School Seniors, College Students & Interns</div>
+                </td>
+                <td class="header-badge">
+                    <span class="badge-tag">2026 Edition</span>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Golden Rule -->
+    <div class="golden-rule">
+        <div class="golden-rule-title">The Golden Rule: AI is Your Co-Pilot, Not Your Autopilot</div>
+        <p class="golden-rule-text">
+            AI helps you brainstorm, structure, and refine your work. You remain 100% accountable for final facts, original thought, and professional ethics.
+        </p>
+    </div>
+
+    <!-- 3 Non-Negotiables -->
+    <div class="section-title">1. The 3 Non-Negotiables</div>
+    <table class="table-grid">
+        <tr>
+            <td class="grid-col-3">
+                <div class="card">
+                    <span class="card-title card-title-danger">1. Verify Facts</span>
+                    <p class="card-text">AI sounds confident even when wrong. Always double-check facts, dates, stats, and sources against trusted originals.</p>
+                </div>
+            </td>
+            <td class="grid-col-3">
+                <div class="card">
+                    <span class="card-title card-title-warning">2. Protect Privacy</span>
+                    <p class="card-text">Never upload confidential data: student IDs, grades, personal details, or internal organizational documents.</p>
+                </div>
+            </td>
+            <td class="grid-col-3">
+                <div class="card">
+                    <span class="card-title card-title-success">3. Own Output</span>
+                    <p class="card-text">Use AI to generate outlines or clarify concepts. Never copy-paste raw AI text as your own final submitted work.</p>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Fast Tool Finder -->
+    <div class="section-title">2. Fast Tool Finder</div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th style="width: 22%;">Tool</th>
+                <th style="width: 48%;">Best Used For</th>
+                <th style="width: 30%;">Watch Out For</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="tool-name">ChatGPT</td>
+                <td>Brainstorming, drafting outlines, summarizing text, quick explanations.</td>
+                <td>Fact hallucinations; always verify specific details.</td>
+            </tr>
+            <tr>
+                <td class="tool-name">Claude</td>
+                <td>Analyzing long PDFs, summarizing research reports, policy synthesis.</td>
+                <td>May need concise prompting to avoid lengthy outputs.</td>
+            </tr>
+            <tr>
+                <td class="tool-name">Perplexity AI</td>
+                <td>Real-time web research, finding academic sources with live citations.</td>
+                <td>Click source links directly to verify quality.</td>
+            </tr>
+            <tr>
+                <td class="tool-name">MS Copilot / Gemini</td>
+                <td>Working directly inside Word, Docs, Excel, and Google Workspace.</td>
+                <td>Check institutional/organization access settings.</td>
+            </tr>
+            <tr>
+                <td class="tool-name">Canva AI</td>
+                <td>Generating visual presentation templates, flyers, and graphic layouts.</td>
+                <td>Avoid over-relying on generic default designs.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Universal Prompt Blueprint -->
+    <div class="section-title">3. The Universal Prompt Blueprint</div>
+    <div class="formula-box">
+        <span class="math">Formula: </span>
+        <span class="formula-part">Role</span> <span class="math">+</span>
+        <span class="formula-part">Context</span> <span class="math">+</span>
+        <span class="formula-part">Task</span> <span class="math">+</span>
+        <span class="formula-part">Constraint</span>
+    </div>
+
+    <table class="prompt-compare">
+        <tr>
+            <td class="prompt-box prompt-weak" style="width: 40%;">
+                <span class="prompt-label">Weak Prompt</span>
+                <div class="prompt-code">"Write my resume bullet points."</div>
+            </td>
+            <td class="prompt-box prompt-power" style="width: 60%;">
+                <span class="prompt-label">Power Prompt</span>
+                <div class="prompt-code">"Act as a tech recruiter <b>[Role]</b>. I am applying for a summer internship <b>[Context]</b>. Upgrade this bullet point using action verbs <b>[Task]</b>, under 20 words <b>[Constraint]</b>: 'Assisted with data entry.'"</div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="footer">
+        Strategic Ohio Council for Higher Education (SOCHE) • Page 1 of 2
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- PAGE 2 -->
+    <div class="section-title" style="margin-top:0;">4. Plug-and-Play Workflows</div>
+
+    <table class="table-grid">
+        <tr>
+            <td class="grid-col-2">
+                <div style="font-weight:700; color:#1e3a8a; margin-bottom:6px; font-size:9.5pt;">Academic & Study Hacks</div>
+                
+                <div class="workflow-card">
+                    <span class="workflow-title">Break Down Complex Concepts</span>
+                    <p class="card-text">Turn dense textbook material into digestible mental models.</p>
+                    <div class="prompt-template">
+                        "Explain [topic, e.g. supply and demand] like I'm a high school senior using a real-world sports analogy."
+                    </div>
+                </div>
+
+                <div class="workflow-card">
+                    <span class="workflow-title">Interactive Study Quizzer</span>
+                    <p class="card-text">Build custom practice exams before midterms or finals.</p>
+                    <div class="prompt-template">
+                        "Quiz me on [subject]. Ask me 1 multiple-choice question at a time. Wait for my response before giving feedback."
+                    </div>
+                </div>
+
+                <div class="workflow-card">
+                    <span class="workflow-title">Essay Structure & Flow Check</span>
+                    <p class="card-text">Improve writing structure without replacing original voice.</p>
+                    <div class="prompt-template">
+                        "Review my essay draft below for logical flow and transitions. Point out weak spots, but do NOT rewrite it for me."
+                    </div>
+                </div>
+            </td>
+
+            <td class="grid-col-2">
+                <div style="font-weight:700; color:#0d9488; margin-bottom:6px; font-size:9.5pt;">Career & Internship Launchpad</div>
+
+                <div class="workflow-card workflow-card-alt">
+                    <span class="workflow-title">Resume Bullet Upgrade (Google X-Y-Z)</span>
+                    <p class="card-text">Highlight accomplishments using quantifiable impact.</p>
+                    <div class="prompt-template">
+                        "Rewrite this bullet point following Google's formula: Accomplished [X] as measured by [Y] by doing [Z]: '[Original bullet]'"
+                    </div>
+                </div>
+
+                <div class="workflow-card workflow-card-alt">
+                    <span class="workflow-title">Professional Email Etiquette</span>
+                    <p class="card-text">Draft polite outreach to professionals and recruiters.</p>
+                    <div class="prompt-template">
+                        "Draft a concise email asking a speaker I met at a campus event for a 15-min informational interview. Tone: professional & polite."
+                    </div>
+                </div>
+
+                <div class="workflow-card workflow-card-alt">
+                    <span class="workflow-title">Data & Feedback Synthesis</span>
+                    <p class="card-text">Summarize qualitative survey data quickly for projects.</p>
+                    <div class="prompt-template">
+                        "Analyze these survey comments. Group key feedback into 3 main themes with short bullet points for each."
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Voice AI Section -->
+    <div class="section-title">5. Voice AI: Hands-Free Shortcuts</div>
+    <div class="voice-box">
+        <div class="voice-title">Tap the Microphone Icon in ChatGPT or Gemini for On-the-Go Productivity</div>
+        <ul class="bullet-list">
+            <li>
+                <strong>Mock Interview Practice:</strong> 
+                <span class="prompt-code">"Pretend you are hiring manager for an internship. Ask me 3 interview questions one by one, listen to my verbal answer, and give feedback on tone and clarity."</span>
+            </li>
+            <li>
+                <strong>Verbal Thought Unpacking:</strong> Talk through messy project ideas while walking between classes or commuting, then state: 
+                <span class="prompt-code">"Organize everything I just said into a structured 5-point action plan."</span>
+            </li>
+            <li>
+                <strong>Commute Flashcards:</strong> 
+                <span class="prompt-code">"Act as my study buddy. Ask me key terms from Biology Chapter 4 verbally and correct me if I miss key details."</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Quick Checklist -->
+    <div class="section-title">Pre-Submission Verification Checklist</div>
+    <table class="table-grid">
+        <tr>
+            <td class="grid-col-3">
+                <div class="card" style="text-align:center;">
+                    <span class="card-title">1. Facts Checked?</span>
+                    <p class="card-text">Verified numbers, dates, and names with reliable sources.</p>
+                </div>
+            </td>
+            <td class="grid-col-3">
+                <div class="card" style="text-align:center;">
+                    <span class="card-title">2. No Confidential Data?</span>
+                    <p class="card-text">Ensured no private IDs, personal info, or sensitive docs were pasted.</p>
+                </div>
+            </td>
+            <td class="grid-col-3">
+                <div class="card" style="text-align:center;">
+                    <span class="card-title">3. Sounds Like You?</span>
+                    <p class="card-text">Edited tone so it reads as your authentic human voice.</p>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="footer">
+        Strategic Ohio Council for Higher Education (SOCHE) • Developed for Academic & Professional Success 2026 • Page 2 of 2
+    </div>
+
+</body>
+</html>
