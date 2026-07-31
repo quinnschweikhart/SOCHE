@@ -224,13 +224,7 @@ SOCHE.Screens = {
       });
     }
 
-    const btnOpenFullReport = document.getElementById("btn-open-full-report");
-    if (btnOpenFullReport) {
-      btnOpenFullReport.addEventListener("click", () => {
-        SOCHE.Audio.play("click");
-        window.open("Reference Document.pdf", "_blank");
-      });
-    }
+
   },
 
   bindModalTriggers() {
